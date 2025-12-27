@@ -1,0 +1,10 @@
+hanlp
+jieba
+matplotlib
+nltk
+numpy
+pandas
+tokenizers
+torch
+tqdm
+transformers

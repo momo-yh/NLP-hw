@@ -1,0 +1,5 @@
+__pycache__/
+checkpoints/
+nlp_project_code/AP0004_Midterm&Final_translation_dataset_zh_en/
+*.tex
+*.pdf

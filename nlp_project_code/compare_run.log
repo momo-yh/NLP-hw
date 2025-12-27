@@ -1,0 +1,99 @@
+==> Training RNN
+==> Training Transformer
+==> Comparing models
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/opt/conda/lib/python3.13/site-packages/torch/distributed/launch.py:207: FutureWarning: The module torch.distributed.launch is deprecated
+and will be removed in future. Use torchrun.
+Note that --use-env is set by default in torchrun.
+If your script expects `--local-rank` argument to be set, please
+change it to read from `os.environ['LOCAL_RANK']` instead. See 
+https://pytorch.org/docs/stable/distributed.html#launch-utility for 
+further instructions
+
+  main()
+/opt/conda/lib/python3.13/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/opt/conda/lib/python3.13/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Using device: cuda
+
+Loading test data...
+Test samples: 197
+
+============================================================
+Evaluating RNN Model
+============================================================
+BPE tokenizer loaded from ./checkpoints/rnn/additive_LSTM_tf1.0_bs64_lr0.001/tokenizer_zh.pkl (size: 20000)
+BPE tokenizer loaded from ./checkpoints/rnn/additive_LSTM_tf1.0_bs64_lr0.001/tokenizer_en.pkl (size: 20000)
+Vocabulary loaded.
+Checkpoint loaded from ./checkpoints/rnn/additive_LSTM_tf1.0_bs64_lr0.001/best_model_additive_LSTM.pt
+  Epoch: 27, Batch: 0, Loss: 11.5990
+Model parameters: 28,906,016
+Tokenize testing dataset takes: 0.03 seconds
+Evaluating RNN:   0%|          | 0/4 [00:00<?, ?it/s]Evaluating RNN:  25%|██▌       | 1/4 [00:39<01:57, 39.20s/it]Evaluating RNN:  50%|█████     | 2/4 [01:21<01:22, 41.01s/it]Evaluating RNN:  75%|███████▌  | 3/4 [02:07<00:43, 43.32s/it]Evaluating RNN: 100%|██████████| 4/4 [02:10<00:00, 27.58s/it]Evaluating RNN: 100%|██████████| 4/4 [02:10<00:00, 32.75s/it]
+
+RNN Results (Greedy):
+  bleu4: 0.0015
+  precision_1: 0.1362
+  precision_2: 0.0120
+  precision_3: 0.0002
+  precision_4: 0.0000
+  Avg inference time: 0.0681s
+
+RNN Results (Beam Search):
+  bleu4: 0.0015
+  precision_1: 0.1408
+  precision_2: 0.0094
+  precision_3: 0.0002
+  precision_4: 0.0000
+  Avg inference time: 0.5965s
+
+============================================================
+Evaluating Transformer Model
+============================================================
+BPE tokenizer loaded from ./checkpoints/transformer/sinusoidal_LayerNorm_d512_l4_bs64_lr0.001/tokenizer_zh.pkl (size: 20000)
+BPE tokenizer loaded from ./checkpoints/transformer/sinusoidal_LayerNorm_d512_l4_bs64_lr0.001/tokenizer_en.pkl (size: 20000)
+Vocabulary loaded.
+Checkpoint loaded from ./checkpoints/transformer/sinusoidal_LayerNorm_d512_l4_bs64_lr0.001/best_model.pt
+  Epoch: 19, Batch: 0, Loss: 7.7196
+Model parameters: 51,768,864
+Evaluating Transformer:   0%|          | 0/4 [00:00<?, ?it/s]Evaluating Transformer:  25%|██▌       | 1/4 [02:37<07:51, 157.05s/it]Evaluating Transformer:  50%|█████     | 2/4 [05:39<05:44, 172.25s/it]Evaluating Transformer:  75%|███████▌  | 3/4 [08:57<03:03, 183.86s/it]Evaluating Transformer: 100%|██████████| 4/4 [09:07<00:00, 115.20s/it]Evaluating Transformer: 100%|██████████| 4/4 [09:07<00:00, 136.89s/it]
+
+Transformer Results (Greedy):
+  bleu4: 0.0007
+  precision_1: 0.1054
+  precision_2: 0.0080
+  precision_3: 0.0000
+  precision_4: 0.0000
+  Avg inference time: 0.3685s
+
+Transformer Results (Beam Search):
+  bleu4: 0.0008
+  precision_1: 0.1199
+  precision_2: 0.0101
+  precision_3: 0.0000
+  precision_4: 0.0000
+  Avg inference time: 2.4097s
+
+============================================================
+Model Comparison
+============================================================
+
+Model Complexity:
+  RNN parameters: 28,906,016
+  Transformer parameters: 51,768,864
+  Ratio: 1.79x
+
+BLEU-4 Scores (Beam Search):
+  RNN: 0.0015
+  Transformer: 0.0008
+  Improvement: -44.55%
+
+Inference Speed (Beam Search):
+  RNN: 0.5965s
+  Transformer: 2.4097s
+  Speedup: 0.25x
+
+Results saved to comparison_results.json
+==> Done. Results: comparison_results.json
